@@ -5,7 +5,7 @@ MonkQL is a lightweight MongoDB style query language where the entire query can 
 1. Provide a unified way that allow client to query for resources on the server.
 2. Provide a implementation that can easily and safely convert MonkQL to ecto queries.
 
-Since JSON or URL query string can be easily converted into Elixir map and this is going to be implemented using Elixir all example in this document will use Elixir map as the input.
+Since JSON or URL query string can be easily converted into Elixir map and this is going to be implemented using Elixir all example in this document will use Elixir map as the actual query.
 
 ## Operators
 
