@@ -39,7 +39,7 @@ To use these operators we simply construct a map using them, below is an example
 %{
   "$or" => [
     %{"label" => %{"$eq" => "test"}},
-    %{"quantity" => %{"$not" => %{"$gt" => 1.99}}}
+    %{"total" => %{"$not" => %{"$gt" => 200}}}
   ],
   "type" => %{"$in" => ["standard", "custom"]}
 }
@@ -74,13 +74,13 @@ is the same as
 It is unlikely the server wants to expose every fields of its resources to the client for query so in order to make the query safe we will need a way to allow the server to specify which fields are permitted. Note that a field of a resource may contain another related resource and we want to allow the query to be able to query on those related resource as well if the server choose to. For example the following can be a perfectly valid query.
 
 ```
-%{"item.price.amount" => %{"$gt" => 200}}
+%{"product.avatar.size" => %{"$gt" => 200}}
 ```
 
 In essence, when the server execute the query it needs to take in a list of permitted fields in order to safely execute the query like the following:
 
 ```
-["total", "label", "item.name", "item.price.amount"]
+["total", "label", "product.name", "product.avatar.size"]
 ```
 
 ## Ecto Query
@@ -90,13 +90,13 @@ A implementation of MonkQL will allow a query be safely transformed to sql queri
 In essence, the server will also need to take in a mapping of fields to schema like the following
 
 ```
-%{"item" => Product, "price" => Price}
+%{"product" => Product, "avatar" => File}
 ```
 
 However just accepting the schema make things quite limited, as there may be cases where we want to filter out some of those related resources before executing the query. For example if a user does not have sufficient privileges to access a item that is inactive then we want to be able to specify that so that even if a inactive item does match it will be treated as if there is no matching one. So instead of providing the schema we should be able to provide a query instead.
 
 ```
-%{"item" => from(p in Product, where: p.status == "status"), "price" => Price} 
+%{"product" => {:product_id, from(p in Product, where: p.status == "status")}, "avatar" => File} 
 ```
 
 ## Proposed API Function
@@ -107,15 +107,15 @@ monkql_query = %{
     %{"total" => %{"$not" => %{"$gt" => 200}}}
   ],
   "type" => %{"$in" => ["standard", "custom"]},
-  "item.price.label" => "promotion",
+  "product.avatar.label" => "promotion",
   "name" => "Name"
 }
 
 ecto_query = from(li in LineItem, where: o.status = "confirmed")
 
-permitted_fields = ["label", "total", "item.price.label"]
+permitted_fields = ["label", "total", "product.avatar.label"]
 
-%{"item" => from(p in Product, where: p.status == "active"), "price" => Price} 
+%{"product" => from(p in Product, where: p.status == "active"), "avatar" => File} 
 
 MonkQL.to_ecto_query(ecto_query, monkql_query, permitted_fields, mappings)
 ```
