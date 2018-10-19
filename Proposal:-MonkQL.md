@@ -71,8 +71,12 @@ is the same as
 
 ## Permitted Query Fields
 
-It is unlikely the server wants to expose every fields of its resources to the client for query so in order to make the query safe we will need a way to allow the server to specify which fields are permitted. The challenge here is that a field of a resource may contain another related resource and we want to allow the query to be able to query on those related resource as well. For example the following can be a perfectly valid query.
+It is unlikely the server wants to expose every fields of its resources to the client for query so in order to make the query safe we will need a way to allow the server to specify which fields are permitted. Note that a field of a resource may contain another related resource and we want to allow the query to be able to query on those related resource as well if the server choose to. For example the following can be a perfectly valid query.
 
 ```
 %{"product.price.amount" => %{"$gt" => 200}}
 ```
+
+In essence, when the server execute the query it needs to take in a list of permitted fields in order to safely execute the query.
+
+## Ecto Query
