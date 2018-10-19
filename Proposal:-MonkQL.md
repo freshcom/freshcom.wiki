@@ -47,7 +47,7 @@ To use these operators we simply construct a map using them, below is an example
 
 ### Implicit Operator
 
-- When a comparison operator is omitted, the implicit operator is `$eq` which means 
+When a comparison operator is omitted, the implicit operator is `$eq` which means 
 ```
 %{"label" => "test"}
 ``` 
