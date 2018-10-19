@@ -74,9 +74,23 @@ is the same as
 It is unlikely the server wants to expose every fields of its resources to the client for query so in order to make the query safe we will need a way to allow the server to specify which fields are permitted. Note that a field of a resource may contain another related resource and we want to allow the query to be able to query on those related resource as well if the server choose to. For example the following can be a perfectly valid query.
 
 ```
-%{"product.price.amount" => %{"$gt" => 200}}
+%{"item.price.amount" => %{"$gt" => 200}}
 ```
 
-In essence, when the server execute the query it needs to take in a list of permitted fields in order to safely execute the query.
+In essence, when the server execute the query it needs to take in a list of permitted fields in order to safely execute the query like the following:
+
+```
+["total", "label", "item.name", "item.price.amount"]
+```
 
 ## Ecto Query
+
+A implementation of MonkQL will allow a query be safely transformed to sql queries. In out case it will be ecto queries. In addition to the actual query and the permitted fields there is third piece that we need in order to properly implement MonkQL. A MonkQL query may contain related resources which in SQL world would probably live in a different table, so we will need a way to specify the related table, or in ecto's case the schema.
+
+In essence, the server will also need to take in a mapping of fields to schema like the following
+
+```
+%{"item" => Product, "price" => Price}
+```
+
+However just accepting the schema make things quite limited, as there may be cases where we want to filter our some of those related resources. For example if a user does not have sufficient privileges to access a item that is inactive then we want to be able to specify that so that event if a inactive item does match it will be treated as if there is no matching one.
