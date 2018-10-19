@@ -28,3 +28,9 @@
 **Challenge**: How to differentiate between a field that is not changed vs a field that is explicitly set to nil in a command that modify existing aggregate?
 
 **Proposed Solution**: Add a `effective_fields` to the command struct
+
+***
+
+**Challenge**: How to solve the unique username problem while following the CQRS/ES pattern?
+
+**Proposed Solution**: Persist some simple state in the command side so username can be checked, then use DynamoDB or something similar that have the ability to fail when a duplicate value is added so that command handler that handle creation of username will have a step that tries to add that username to a database.
