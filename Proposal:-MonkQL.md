@@ -93,4 +93,29 @@ In essence, the server will also need to take in a mapping of fields to schema l
 %{"item" => Product, "price" => Price}
 ```
 
-However just accepting the schema make things quite limited, as there may be cases where we want to filter our some of those related resources. For example if a user does not have sufficient privileges to access a item that is inactive then we want to be able to specify that so that event if a inactive item does match it will be treated as if there is no matching one.
+However just accepting the schema make things quite limited, as there may be cases where we want to filter out some of those related resources before executing the query. For example if a user does not have sufficient privileges to access a item that is inactive then we want to be able to specify that so that even if a inactive item does match it will be treated as if there is no matching one. So instead of providing the schema we should be able to provide a query instead.
+
+```
+%{"item" => from(p in Product, where: p.status == "status"), "price" => Price} 
+```
+
+## Proposed API Function
+```
+monkql_query = %{
+  "$or" => [
+    %{"label" => %{"$eq" => "test"}},
+    %{"total" => %{"$not" => %{"$gt" => 200}}}
+  ],
+  "type" => %{"$in" => ["standard", "custom"]},
+  "item.price.label" => "promotion",
+  "name" => "Name"
+}
+
+ecto_query = from(o in Order, where: o.status = "placed")
+
+permitted_fields = ["label", "total", "item.price.label"]
+
+%{"item" => from(p in Product, where: p.status = "active"), "price" => Price} 
+
+MonkQL.to_ecto_query(ecto_query, monkql_query, permitted_fields, mappings)
+```
