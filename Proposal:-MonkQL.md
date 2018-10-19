@@ -111,7 +111,7 @@ monkql_query = %{
   "name" => "Name"
 }
 
-ecto_query = from(o in Order, where: o.status = "placed")
+ecto_query = from(li in LineItem, where: o.status = "confirmed")
 
 permitted_fields = ["label", "total", "item.price.label"]
 
