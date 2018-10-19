@@ -47,10 +47,32 @@ To use these operators we simply construct a map using them, below is an example
 
 ### Implicit Operator
 
-When a comparison operator is omitted, the implicit operator is `$eq` which means `%{"label" => "test"}` is the same as `%{"label" => %{"$eq" => "test"}}`.
+- When a comparison operator is omitted, the implicit operator is `$eq` which means 
+```
+%{"label" => "test"}
+``` 
 
-When a logical operator is omitted, the implicit operator is `$and` which means `%{"label" => "test", "type" => "standard"}` is the same as `%{"$and" => [%{"label" => "test"}, %{"type" => "standard"}]}`.
+is the same as 
 
-## Query Fields
+```
+%{"label" => %{"$eq" => "test"}}
+```
 
-It is unlikely the server wants to expose every fields of its resources to the client so in order to make the query safe we will need a way to allow the server to specify which fields are allowed to be queried upon.
+Similarly, when a logical operator is omitted, the implicit operator is `$and` which means 
+```
+%{"label" => "test", "type" => "standard"}
+```
+
+is the same as
+
+````
+%{"$and" => [%{"label" => "test"}, %{"type" => "standard"}]}
+````
+
+## Permitted Query Fields
+
+It is unlikely the server wants to expose every fields of its resources to the client for query so in order to make the query safe we will need a way to allow the server to specify which fields are permitted. The challenge here is that a field of a resource may contain another related resource and we want to allow the query to be able to query on those related resource as well. For example the following can be a perfectly valid query.
+
+```
+%{"product.price.amount" => %{"$gt" => 200}}
+```
