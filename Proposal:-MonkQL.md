@@ -85,7 +85,7 @@ In essence, when the server execute the query it needs to take in a list of perm
 
 ## Ecto Query
 
-A implementation of MonkQL will allow a query be safely transformed to sql queries. In out case it will be ecto queries. In addition to the actual query and the permitted fields there is third piece that we need in order to properly implement MonkQL. A MonkQL query may contain related resources which in SQL world would probably live in a different table, so we will need a way to specify the related table, or in ecto's case the schema.
+A implementation of MonkQL will allow a query be safely transformed to sql queries. In our case it will be ecto queries. In addition to the actual query and the permitted fields there is third piece that we need in order to properly implement MonkQL. A MonkQL query may contain related resources which in SQL world would probably live in a different table, so we will need a way to specify the related table, or in ecto's case the schema.
 
 In essence, the server will also need to take in a mapping of fields to schema like the following
 
