@@ -1,6 +1,6 @@
 # MonkQL
 
-MonkQL is a lightweight MongoDB style query language where the entire query can be constructed using JSON, URL query string or Elixir map. The goal is to:
+MonkQL is a lightweight MongoDB style query language where the entire query can be constructed using JSON, URL query string or Elixir map. The goals are as follows:
 
 1. Provide a unified way that allow client to query for resources on the server.
 2. Provide a implementation that can easily and safely convert MonkQL to ecto queries.
@@ -32,4 +32,25 @@ MonkQL will implement a subset of MongoDB operators.
 | $not     | Inverts the effect of a query expression and returns resources that do not match the query expression.  |
 | $or      | Joins query clauses with a logical OR returns all resources that match the conditions of either clause. |
 
+### Example
+
+To use these operators we simply construct a map using them, below is an example of a valid query.
+```
+%{
+  "$or" => [
+    %{"label" => %{"$eq" => "test"}},
+    %{"quantity" => %{"$not" => %{"$gt" => 1.99}}}
+  ],
+  "type" => %{"$in" => ["standard", "custom"]}
+}
+```
+
+### Implicit Operator
+
+When a comparison operator is omitted, the implicit operator is `$eq` which means `%{"label" => "test"}` is the same as `%{"label" => %{"$eq" => "test"}}`.
+
+When a logical operator is omitted, the implicit operator is `$and` which means `%{"label" => "test", "type" => "standard"}` is the same as `%{"$and" => [%{"label" => "test"}, %{"type" => "standard"}]}`.
+
 ## Query Fields
+
+It is unlikely the server wants to expose every fields of its resources to the client so in order to make the query safe we will need a way to allow the server to specify which fields are allowed to be queried upon.
