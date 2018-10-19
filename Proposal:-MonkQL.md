@@ -96,7 +96,7 @@ In essence, the server will also need to take in a mapping of fields to schema l
 However just accepting the schema make things quite limited, as there may be cases where we want to filter out some of those related resources before executing the query. For example if a user does not have sufficient privileges to access a item that is inactive then we want to be able to specify that so that even if a inactive item does match it will be treated as if there is no matching one. So instead of providing the schema we should be able to provide a query instead.
 
 ```
-%{"item" => from(p in Product, where: p.status = "status"), "price" => Price} 
+%{"item" => from(p in Product, where: p.status == "status"), "price" => Price} 
 ```
 
 ## Proposed API Function
@@ -115,7 +115,7 @@ ecto_query = from(li in LineItem, where: o.status = "confirmed")
 
 permitted_fields = ["label", "total", "item.price.label"]
 
-%{"item" => from(p in Product, where: p.status = "active"), "price" => Price} 
+%{"item" => from(p in Product, where: p.status == "active"), "price" => Price} 
 
 MonkQL.to_ecto_query(ecto_query, monkql_query, permitted_fields, mappings)
 ```
