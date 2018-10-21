@@ -22,5 +22,24 @@ config :fc_identity, :mixins, %{
 ```elixir
 defmodule MyApp.AddUser do
   use FCBase.Mixin.Command
+
+  def fields do
+    quote do
+      field :department, String.t()
+    end
+  end
+  
+  def validations do
+     quote do
+       validates :department, presence: true
+     end
+  end
+  
+  def before_handle(state, event) do
+  end
+  
+  def after_handle(event) do
+    %{event | departments: String.downcase(event.department)}
+  end
 end
 ```
