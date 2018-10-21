@@ -12,7 +12,7 @@ We should provide specific customization point for developers to add or change e
 
 Let’s say we want to add a `deparment` field to user and make it require when adding a managed user and we need to normalize it before pubshing the event.
 
-```
+```elixir
 config :fc_identity, :mixins, %{
   FCIdentity.AddUser: [MyApp.AddUser],
   FCIdentity.UserAdded: [MyApp.UserAdded]
@@ -21,6 +21,6 @@ config :fc_identity, :mixins, %{
 
 ```elixir
 defmodule MyApp.AddUser do
-
+  use FCBase.Mixin.Command
 end
 ```
