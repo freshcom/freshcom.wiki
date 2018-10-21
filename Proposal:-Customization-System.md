@@ -18,3 +18,9 @@ config :fc_identity, :mixins, %{
   FCIdentity.UserAdded: [MyApp.UserAdded]
 }
 ```
+
+```elixir
+defmodule MyApp.AddUser do
+
+end
+```
