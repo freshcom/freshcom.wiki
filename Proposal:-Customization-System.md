@@ -10,5 +10,11 @@ We should provide specific customization point for developers to add or change e
 
 ### Example: Add fields and validations
 
-Let’s say we want to add a country field
+Let’s say we want to add a `deparment` field to user and make it require when adding a managed user and we need to normalize it before pubshing the event.
 
+```
+config :fc_identity, :mixins, %{
+  FCIdentity.AddUser: [MyApp.AddUser],
+  FCIdentity.UserAdded: [MyApp.UserAdded]
+}
+```
