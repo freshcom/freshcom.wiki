@@ -29,7 +29,7 @@ freshcom/
 
 Service communication is critical in a micro service architecture. There are two type of communication that we need to deal with. Async and sync communication.
 
-## Synchronous Internal
+## Synchronous
 
 We will use [gRPC](https://grpc.io/) with [Protobuf](https://developers.google.com/protocol-buffers) for synchronous internal communication. The corresponding library for elixir is [grpc-elixir](https://github.com/elixir-grpc/grpc) and [protobuf-elixir](https://github.com/tony612/protobuf-elixir)
 
@@ -112,17 +112,18 @@ Required GRPC related module should be under the `FcIdentity.GRPC.*` namespace. 
 
 `FcIdentity.GRPC.Server` should be implemented using `FcIdentityServer` module, where most business logic should be implemented in `FcIdentityServer` and `FcIdentity.GRPC.Server` simply delegate to it. The reason we do it this way is `FcIdentity.GRPC.Server` must follow certain function signature as defined by the elixir-grpc, but those function signature might not make the most sense within the business domain so it is better to use our own module.
 
-### Synchronous External
+## Asynchronous
+
+Asynchronous communication should go through an event stream. Kafka will likely be the primary choice. Each service SHOULD emit detailed business domain event to Kafka, other services can then subscribe to specific events in order to communicate asynchronously.
+
+These event should be as detailed as possible, in addition to be consumed by other specific services. Most of these event will also be collected by the analytics service and audit trail services where they will be external services for processing and storage.
+
+# External Communication
 
 Communication with external services should mostly be done with GraphQL or REST. In the cases that we can choose we will prefer GraphQL.
 
 If a specific service needs to communicate to external services then that service is responsible for implementing their own GraphQL API. However in cases where an external services needs to communicate to multiple services then the recommended approach is to create a gateway like service to coordinate this.
 
-## Asynchronous Communication
-
-Asynchronous communication should go through an event stream. Kafka will likely be the primary choice. Each service SHOULD emit detailed business domain event to Kafka, other services can then subscribe to specific events in order to communicate asynchronously.
-
-These event should be as detailed as possible, in addition to be consumed by other specific services. Most of these event will also be collected by the analytics service and audit trail services where they will be external services for processing and storage.
 
 # Databases
 
